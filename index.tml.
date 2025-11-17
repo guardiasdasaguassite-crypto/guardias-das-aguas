@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardiãs das Águas</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background-color: #4CAF50; color: white; padding: 20px; text-align: center; }
+    nav { background-color: #333; }
+    nav a {
+      color: white; text-decoration: none; padding: 14px 20px; display: inline-block;
+    }
+    nav a:hover { background-color: #575757; }
+    main { padding: 20px; }
+    .carousel { position: relative; max-width: 600px; margin: 20px auto; }
+    .carousel img { width: 100%; display: none; border-radius: 10px; }
+    .carousel img.active { display: block; }
+    footer { background-color: #f1f1f1; text-align: center; padding: 15px; margin-top: 40px; }
+    form { max-width: 500px; margin: 20px auto; display: flex; flex-direction: column; gap: 10px; }
+    input, textarea, select, button { padding: 10px; font-size: 1em; }
+    button { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+    button:hover { background-color: #45a049; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Projeto Guardiãs das Águas</h1>
+  </header>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#formulario">Enviar Relato</a>
+  </nav>
+
+  <main>
+    <!-- Início -->
+    <section id="inicio">
+      <h2>Bem-vindas!</h2>
+      <p>Este é o site do projeto Guardiãs das Águas. Aqui compartilhamos informações sobre saneamento e educação ambiental.</p>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre">
+      <h2>Sobre o projeto</h2>
+      <p>O projeto Guardiãs das Águas tem como objetivo educar e mobilizar meninas e mulheres sobre a importância do saneamento básico e conservação dos recursos hídricos.</p>
+    </section>
+
+    <!-- Carrossel de fotos -->
+    <section id="fotos">
+      <h2>Galeria de fotos</h2>
+      <div class="carousel">
+        <img src="https://via.placeholder.com/600x300?text=Evento+1" class="active" alt="Evento 1">
+        <img src="https://via.placeholder.com/600x300?text=Evento+2" alt="Evento 2">
+        <img src="https://via.placeholder.com/600x300?text=Evento+3" alt="Evento 3">
+      </div>
+    </section>
+
+    <!-- Formulário -->
+    <section id="formulario">
+      <h2>Envie seu relato e fotos</h2>
+      <form action="https://formspree.io/f/yourformid" method="POST" enctype="multipart/form-data">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="cidade">Cidade:</label>
+        <select id="cidade" name="cidade" required>
+          <option value="">Selecione</option>
+          <option>Uberlândia</option>
+          <option>Uberaba</option>
+          <option>Rio Grande</option>
+          <option>Juazeiro do Norte</option>
+          <option>Recife</option>
+          <option>Cuiabá</option>
+          <option>Aracaju</option>
+        </select>
+
+        <label for="descricao">Descrição do evento:</label>
+        <textarea id="descricao" name="descricao" rows="4" required></textarea>
+
+        <label for="foto">Anexar foto:</label>
+        <input type="file" id="foto" name="foto">
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Guardiãs das Águas</p>
+  </footer>
+
+  <script>
+    // Script do carrossel
+    let index = 0;
+    const images = document.querySelectorAll('.carousel img');
+
+    function showNextImage() {
+      images[index].classList.remove('active');
+      index = (index + 1) % images.length;
+      images[index].classList.add('active');
+    }
+
+    setInterval(showNextImage, 3000); // troca a cada 3 segundos
+  </script>
+</body>
+</html>
+ 
